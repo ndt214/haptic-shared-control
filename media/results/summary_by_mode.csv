@@ -1,0 +1,4 @@
+mode,n,success_pct,time_s_mean,time_s_std,path_m_mean,path_m_std,min_clear_cm_mean,min_clear_cm_std,collisions_mean,collisions_std,near_pct_mean,near_pct_std,mean_alpha_mean,mean_alpha_std,interventions_mean,interventions_std,human_time_s_mean,human_time_s_std,handle_cm_mean,handle_cm_std,cmd_jerk_mean,cmd_jerk_std,final_err_cm_mean,final_err_cm_std
+manual,5,100.0,18.5624,9.3191,4.5699,0.5998,15.3726,4.4935,0.0,0.0,5.626,5.2589,1.0,0.0,1.0,0.0,18.5624,9.3191,2.169,0.3053,0.1645,0.0409,10.1234,6.1975
+auto,5,100.0,15.3224,4.4948,3.6575,0.0644,15.1797,12.0106,0.2,0.4472,7.4206,10.1855,0.0,0.0,0.0,0.0,0.0,0.0,1.9191,0.6411,0.1523,0.093,17.2527,1.5522
+shared,5,100.0,16.3728,5.0234,4.0096,0.2564,23.9841,3.7177,0.0,0.0,0.0,0.0,0.7011,0.0915,2.4,1.1402,13.2385,5.5654,3.3828,0.785,0.1577,0.0336,19.0846,2.2946
