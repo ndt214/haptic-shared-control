@@ -1,0 +1,207 @@
+<?xml version="1.0"?>
+<!-- Xe 4 banh (dong hoc mecanum) (mo phong dong hoc, khong mo phong truot banh).
+     Plugin planar_move dat van toc (vx, vy, wz) truc tiep cho than xe;
+     banh xe chi de hien thi; tiep dat bang 4 diem truot khong ma sat. -->
+<robot name="mecanum_car">
+
+  <material name="body"><color rgba="0.15 0.35 0.75 1"/></material>
+  <material name="hub"><color rgba="0.75 0.75 0.75 1"/></material>
+  <material name="roller"><color rgba="0.1 0.1 0.1 1"/></material>
+  <material name="yellow"><color rgba="1 0.8 0 1"/></material>
+
+  <link name="base_footprint"/>
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.080"/>
+  </joint>
+
+  <link name="base_link">
+    <visual>
+      <geometry><box size="0.46 0.3 0.1"/></geometry>
+      <material name="body"/>
+    </visual>
+    <collision name="body_collision">
+      <geometry><box size="0.46 0.3 0.1"/></geometry>
+    </collision>
+    <!-- diem tiep dat khong ma sat duoi banh front_left -->
+    <collision name="front_left_contact">
+      <origin xyz="0.16 0.19 0"/>
+      <geometry><sphere radius="0.080"/></geometry>
+    </collision>
+    <!-- diem tiep dat khong ma sat duoi banh front_right -->
+    <collision name="front_right_contact">
+      <origin xyz="0.16 -0.19 0"/>
+      <geometry><sphere radius="0.080"/></geometry>
+    </collision>
+    <!-- diem tiep dat khong ma sat duoi banh rear_left -->
+    <collision name="rear_left_contact">
+      <origin xyz="-0.16 0.19 0"/>
+      <geometry><sphere radius="0.080"/></geometry>
+    </collision>
+    <!-- diem tiep dat khong ma sat duoi banh rear_right -->
+    <collision name="rear_right_contact">
+      <origin xyz="-0.16 -0.19 0"/>
+      <geometry><sphere radius="0.080"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="8.0"/>
+      <inertia ixx="0.06667" ixy="0" ixz="0" iyy="0.14773" iyz="0" izz="0.20107"/>
+    </inertial>
+  </link>
+
+  <joint name="front_marker_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_marker"/>
+    <origin xyz="0.180 0 0.060"/>
+  </joint>
+  <link name="front_marker">
+    <visual>
+      <geometry><box size="0.08 0.12 0.02"/></geometry>
+      <material name="yellow"/>
+    </visual>
+  </link>
+
+  <joint name="front_left_wheel_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_left_wheel"/>
+    <origin xyz="0.16 0.19 0"/>
+  </joint>
+  <link name="front_left_wheel">
+    <visual>
+      <origin rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.080" length="0.060"/></geometry>
+      <material name="roller"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.031 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.040" length="0.004"/></geometry>
+      <material name="hub"/>
+    </visual>
+  </link>
+  <gazebo reference="front_left_wheel"><material>Gazebo/Black</material></gazebo>
+
+  <joint name="front_right_wheel_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_right_wheel"/>
+    <origin xyz="0.16 -0.19 0"/>
+  </joint>
+  <link name="front_right_wheel">
+    <visual>
+      <origin rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.080" length="0.060"/></geometry>
+      <material name="roller"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.031 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.040" length="0.004"/></geometry>
+      <material name="hub"/>
+    </visual>
+  </link>
+  <gazebo reference="front_right_wheel"><material>Gazebo/Black</material></gazebo>
+
+  <joint name="rear_left_wheel_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rear_left_wheel"/>
+    <origin xyz="-0.16 0.19 0"/>
+  </joint>
+  <link name="rear_left_wheel">
+    <visual>
+      <origin rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.080" length="0.060"/></geometry>
+      <material name="roller"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.031 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.040" length="0.004"/></geometry>
+      <material name="hub"/>
+    </visual>
+  </link>
+  <gazebo reference="rear_left_wheel"><material>Gazebo/Black</material></gazebo>
+
+  <joint name="rear_right_wheel_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rear_right_wheel"/>
+    <origin xyz="-0.16 -0.19 0"/>
+  </joint>
+  <link name="rear_right_wheel">
+    <visual>
+      <origin rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.080" length="0.060"/></geometry>
+      <material name="roller"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.031 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.040" length="0.004"/></geometry>
+      <material name="hub"/>
+    </visual>
+  </link>
+  <gazebo reference="rear_right_wheel"><material>Gazebo/Black</material></gazebo>
+
+  <gazebo reference="base_link">
+    <material>Gazebo/Blue</material>
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
+  <gazebo reference="front_marker"><material>Gazebo/Yellow</material></gazebo>
+
+  <!-- Dong hoc mecanum: nhan /cmd_vel (linear.x, linear.y, angular.z), phat /odom -->
+  <gazebo>
+    <plugin name="planar_move" filename="libgazebo_ros_planar_move.so">
+      <update_rate>100</update_rate>
+      <publish_rate>30</publish_rate>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+    </plugin>
+  </gazebo>
+
+  <!-- LiDAR 360 do: chi dung de tinh luc tuong ao cho haptic (topic /scan) -->
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser_link"/>
+    <origin xyz="0 0 0.09"/>
+  </joint>
+  <link name="laser_link">
+    <visual>
+      <geometry><cylinder radius="0.035" length="0.04"/></geometry>
+      <material name="roller"/>
+    </visual>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+  </link>
+  <gazebo reference="laser_link">
+    <material>Gazebo/DarkGrey</material>
+    <sensor name="lidar" type="ray">
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <update_rate>20</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.12</min>
+          <max>6.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </ray>
+      <plugin name="lidar_plugin" filename="libgazebo_ros_ray_sensor.so">
+        <ros>
+          <remapping>~/out:=scan</remapping>
+        </ros>
+        <output_type>sensor_msgs/LaserScan</output_type>
+        <frame_name>laser_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+</robot>

@@ -1,0 +1,26 @@
+haptic_teleop:
+  ros__parameters:
+    auto_origin: true
+    calib_time: 1.0
+    deadzone: 0.01
+    filter: 0.1
+    vx_axis: "z"
+    vx_sign: -1.0
+    vx_scale: 30.0
+    vx_max: 1.0
+    vy_axis: "x"
+    vy_sign: -1.0
+    vy_scale: 30.0
+    vy_max: 1.0
+    wz_axis: "y"
+    wz_sign: 1.0
+    wz_scale: 60.0
+    wz_max: 2.0
+    k_spring: 0.0
+    b_damp: 0.0
+    timeout: 0.2
+    wall_enable: true
+    d_safe: 0.12
+    d_stop: 0.02
+    half_length: 0.25
+    half_width: 0.23

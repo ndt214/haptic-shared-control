@@ -1,0 +1,22 @@
+haptic_teleop:
+  ros__parameters:
+    pose_scale: 1.0          # doi thanh 0.001 neu driver tra ve mm
+    vx_axis: "z"             # tien/lui  <- day stylus ra xa / keo ve
+    vx_sign: -1.0
+    vx_scale: 16.0           # lech ~6 cm -> 1.0 m/s
+    vx_max: 1.0
+    vy_axis: "x"             # di ngang  <- dua stylus trai / phai
+    vy_sign: -1.0
+    vy_scale: 16.0
+    vy_max: 1.0
+    wz_axis: "y"             # xoay      <- nang / ha stylus
+    wz_sign: 1.0             # nang len = xoay trai (nguoc chieu kim dong ho)
+    wz_scale: 33.0           # lech ~6 cm -> 2.0 rad/s
+    wz_max: 2.0
+    deadzone: 0.005
+    k_spring: 40.0
+    b_damp: 2.0
+    max_force: 3.0
+    force_scale: 1.0
+    auto_origin: true
+    timeout: 0.2
